@@ -1,0 +1,60 @@
+repos:
+  - repo: local
+    hooks:
+      - id: ruff
+        name: ruff
+        entry: ruff check
+        language: system
+        types: [python]
+
+      - id: mypy
+        name: mypy
+        entry: mypy
+        language: system
+        files: ^tools/.*\.py$
+        pass_filenames: false
+
+      - id: eslint
+        name: eslint
+        entry: eslint
+        language: system
+        files: \.(js|mjs|cjs)$
+
+      - id: php-lint
+        name: php -l
+        entry: php -l
+        language: system
+        types: [php]
+
+      - id: rustfmt
+        name: rustfmt
+        entry: rustfmt --edition 2021 --check
+        language: system
+        types: [rust]
+
+      - id: clippy-driver
+        name: clippy-driver
+        entry: >-
+          bash -c 'tmp=$(mktemp -d); trap "rm -rf $tmp" EXIT;
+          for f in "$@"; do
+            clippy-driver --edition 2021 --emit=metadata -o "$tmp/out.rmeta"
+            -D warnings
+            -A clippy::needless_range_loop
+            -A clippy::manual_is_multiple_of
+            -A clippy::manual_isolate_lowest_one
+            "$f" || exit 1;
+          done' --
+        language: system
+        types: [rust]
+
+      - id: yamllint
+        name: yamllint
+        entry: yamllint
+        language: system
+        types: [yaml]
+
+      - id: actionlint
+        name: actionlint
+        entry: actionlint
+        language: system
+        files: ^\.github/workflows/.*\.ya?ml$

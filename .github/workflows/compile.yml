@@ -1,0 +1,21 @@
+name: compile-check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    # The image has the toolchains and Python 3.12, so the job needs no installation step.
+    container: stden/toolchains:latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check solutions
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 tools/compile_check.py --base "$BASE"

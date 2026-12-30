@@ -1,0 +1,70 @@
+name: lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install linters
+        run: |
+          python -m pip install --no-cache-dir ruff mypy yamllint
+          npm install -g eslint@10
+          rustup component add rustfmt clippy
+          if ! command -v php >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends php-cli
+          fi
+          go install github.com/rhysd/actionlint/cmd/actionlint@latest
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Ruff
+        run: ruff check .
+
+      - name: Mypy
+        run: mypy
+
+      - name: ESLint
+        run: eslint .
+
+      - name: PHP syntax check
+        run: git -c core.quotepath=off ls-files -z '*.php' | xargs -0 -n1 php -l
+
+      - name: Rustfmt
+        run: git -c core.quotepath=off ls-files -z '*.rs' | xargs -0 rustfmt --edition 2021 --check
+
+      - name: Clippy
+        run: |
+          clippy_bin="$(command -v clippy-driver || echo "$(rustc --print sysroot)/bin/clippy-driver")"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          git -c core.quotepath=off ls-files -z '*.rs' | while IFS= read -r -d '' f; do
+            "$clippy_bin" --edition 2021 --emit=metadata -o "$tmp/out.rmeta" \
+              -D warnings \
+              -A clippy::needless_range_loop \
+              -A clippy::manual_is_multiple_of \
+              -A clippy::manual_isolate_lowest_one \
+              "$f" || exit 1
+          done
+
+      - name: yamllint
+        run: yamllint .
+
+      - name: actionlint
+        run: actionlint

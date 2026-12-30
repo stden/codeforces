@@ -1,0 +1,72 @@
+# Мои результаты на Codeforces: страница «Статус» с фильтром «только мои».
+# Ключ задачи — контест/индекс. Каталог задачи в репозитории: индекс_Название (например, 4/A_Арбуз).
+handle: super.denis
+problems:
+  "4/A":
+    name: "Арбуз"
+    submissions:
+      - id: 397550281
+        submitted: "2026-11-06 10:23 UTC+2"
+        language: "Python 3"
+        verdict: "Полное решение"
+        time_ms: 124
+        memory_kb: 0
+  "1312/A":
+    name: "Два правильных многоугольника"
+    submissions:
+      - id: 73814026
+        contest: "Educational Codeforces Round 83 (рейтинговый для Див. 2)"
+        submitted: "2020-03-20 19:09 UTC+2"
+        language: "Python 3"
+        verdict: "Ошибка исполнения на тесте 1"
+        time_ms: 93
+        memory_kb: 0
+        note: "опечатка inout вместо input (NameError); код также не учитывает первую строку с количеством наборов t"
+  "365/A":
+    name: "Хорошее число"
+    submissions:
+      - id: 5206914
+        submitted: "2013-11-24 11:36 UTC+2"
+        language: "GNU C++"
+        verdict: "Полное решение"
+        time_ms: 15
+        memory_kb: 0
+      - id: 5206860
+        submitted: "2013-11-24 11:27 UTC+2"
+        language: "GNU C++"
+        verdict: "Неправильный ответ на тесте 2"
+        time_ms: 0
+        memory_kb: 0
+      - id: 5206857
+        submitted: "2013-11-24 11:26 UTC+2"
+        language: "GNU C++"
+        verdict: "Неправильный ответ на тесте 1"
+        time_ms: 0
+        memory_kb: 200
+  "38/A":
+    name: "Армия"
+    submissions:
+      - id: 172098
+        submitted: "2010-10-30 15:53 UTC+2"
+        language: "FPC"
+        verdict: "Полное решение"
+        time_ms: 30
+        memory_kb: 800
+        note: "перед ником в статусе стоит «*»"
+  "2010-neerc-moscow/B":
+    name: "Big Number"
+    submissions:
+      - id: 397636037
+        submitted: "2026-11-06 18:31 UTC+2"
+        language: "Python 3"
+        verdict: "Полное решение"
+        time_ms: 500
+        memory_kb: 39000
+        note: "жадность со стеком, код b.py"
+      - id: 397570889
+        submitted: "2026-11-06 14:34 UTC+2"
+        language: "Rust 2024"
+        verdict: "Полное решение"
+        time_ms: 1342
+        memory_kb: 4300
+        note: "фронтир, код b_front.rs"
